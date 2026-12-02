@@ -11,8 +11,9 @@ export const profile = {
   email: 'elangokandhasamy284@gmail.com',
   phone: '+91 91235 78496',
   resume: '/Elango_K_Resume.pdf',
-  // Put your photo at public/profile.jpg — initials show until then.
-  photo: '/profile.jpg',
+  // Hero uses photo1, About uses photo2 (files in public/). Initials show if missing.
+  photo1: '/profile1.jpg',
+  photo2: '/profile2.jpg',
   links: {
     github: 'https://github.com/elan026',
     linkedin: 'https://linkedin.com/in/elango-kandhasamy',

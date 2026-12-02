@@ -86,10 +86,10 @@ function Header() {
   );
 }
 
-function Photo({ className }) {
+function Photo({ className, num }) {
   const [ok, setOk] = useState(true);
   return ok ? (
-    <img src={profile.photo} alt={profile.fullName} className={className} onError={() => setOk(false)} />
+    <img src={num === 2 ? profile.photo2 : profile.photo1} alt={profile.fullName} className={className} onError={() => setOk(false)} />
   ) : (
     <div className={`${className} photo-fallback`}>EK</div>
   );
@@ -117,7 +117,7 @@ function Home() {
 
           <div className="home__img">
             <div className="home__blob">
-              <Photo className="home__blob-img" />
+              <Photo className="home__blob-img" num={1} />
             </div>
           </div>
 
@@ -149,7 +149,7 @@ function About() {
     <section className="about section" id="about">
       <SectionTitle title="About Me" sub="My introduction" />
       <div className="about__container container grid">
-        <Photo className="about__img" />
+        <Photo className="about__img" num={2} />
         <div className="about__data">
           <p className="about__description">{profile.about}</p>
           <div className="about__info">
