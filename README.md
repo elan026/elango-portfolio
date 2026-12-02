@@ -13,6 +13,8 @@ npm run build    # production build in dist/
 Import the folder/repo in Vercel → framework "Vite" → deploy. No config needed.
 
 ## To fill in
-- `projects[].repo` / `projects[].live` in `src/data.js` — buttons appear once URLs are set.
+- `projects[].repo` / `projects[].image` in `src/data.js` — Code button / screenshot appear once set.
+- Add your photo as `public/profile.jpg` (initials show until then).
+- Skill percentages in `skills` are self-ratings — adjust freely.
 - `certifications[].url` — makes certificates clickable.
 - Replace `public/Elango_K_Resume.pdf` whenever the résumé changes.

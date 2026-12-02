@@ -1,193 +1,168 @@
 import { useEffect, useState } from 'react';
-import { profile, stats, experience, projects, skills, education, certifications } from './data';
-import InferenceDemo from './components/InferenceDemo';
-import { GitHub, LinkedIn, Code, Mail, Arrow, Download, Copy } from './components/Icons';
-
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+import { profile, stats, skills, experience, education, certifications, projects, services } from './data';
+import Icon from './components/Icons';
 
 const NAV = [
-  ['work', 'Experience'],
-  ['projects', 'Projects'],
-  ['skills', 'Stack'],
+  ['home', 'Home'],
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['experience', 'Experience'],
   ['education', 'Education'],
+  ['portfolio', 'Portfolio'],
+  ['services', 'Services'],
   ['contact', 'Contact'],
 ];
 
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+/* ───────── hooks ───────── */
+function useActiveSection() {
+  const [active, setActive] = useState('home');
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => {
+      const y = window.scrollY + 120;
+      let cur = 'home';
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) cur = id;
+      }
+      setActive(cur);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  return active;
+}
+
+function useTheme() {
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.body.classList.toggle('dark-theme', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* ignore */ }
+  }, [dark]);
+  return [dark, setDark];
+}
+
+function useScrolled(px) {
+  const [s, setS] = useState(false);
+  useEffect(() => {
+    const on = () => setS(window.scrollY > px);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [px]);
+  return s;
+}
+
+/* ───────── pieces ───────── */
+function Header() {
+  const active = useActiveSection();
+  const [dark, setDark] = useTheme();
+  const [open, setOpen] = useState(false);
+  const scrolled = useScrolled(60);
   return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
-      <div className="wrap nav__inner">
-        <a href="#top" className="brand mono">
-          <span className="brand__mark">ek</span>
-          <span className="brand__path">~/elango</span>
-        </a>
-        <nav className={`nav__links ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)}>
-          {NAV.map(([id, label], i) => (
-            <a key={id} href={`#${id}`}>
-              <span className="mono nav__idx">0{i + 1}</span>
-              {label}
-            </a>
-          ))}
-          <a className="btn btn--sm" href={profile.resume} target="_blank" rel="noreferrer">
-            Résumé <Download width={14} height={14} />
-          </a>
-        </nav>
-        <button className="nav__toggle" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
-          <span /><span />
-        </button>
-      </div>
+    <header className={`header ${scrolled ? 'scroll-header' : ''}`}>
+      <nav className="nav container">
+        <a href="#home" className="nav__logo"><span className="nav__logo-dot" />{profile.name}</a>
+        <div className={`nav__menu ${open ? 'show-menu' : ''}`}>
+          <ul className="nav__list">
+            {NAV.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className={`nav__link ${active === id ? 'active-link' : ''}`} onClick={() => setOpen(false)}>{label}</a>
+              </li>
+            ))}
+          </ul>
+          <button className="nav__close" onClick={() => setOpen(false)} aria-label="Close menu"><Icon name="close" /></button>
+        </div>
+        <div className="nav__btns">
+          <button className="change-theme" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
+            <Icon name={dark ? 'sun' : 'moon'} />
+          </button>
+          <button className="nav__toggle" onClick={() => setOpen(true)} aria-label="Open menu"><Icon name="menu" /></button>
+        </div>
+      </nav>
     </header>
   );
 }
 
-function SectionHead({ idx, kicker, title, sub }) {
-  return (
-    <div className="shead reveal">
-      <div className="mono shead__kicker">
-        <span>{idx}</span> {kicker}
-      </div>
-      <h2 className="shead__title">{title}</h2>
-      {sub && <p className="shead__sub">{sub}</p>}
-    </div>
+function Photo({ className }) {
+  const [ok, setOk] = useState(true);
+  return ok ? (
+    <img src={profile.photo} alt={profile.fullName} className={className} onError={() => setOk(false)} />
+  ) : (
+    <div className={`${className} photo-fallback`}>EK</div>
   );
 }
 
-function Hero() {
+function SectionTitle({ title, sub }) {
   return (
-    <section id="top" className="hero">
-      <div className="hero__grid" aria-hidden />
-      <div className="wrap hero__inner">
-        <div className="hero__copy">
-          <div className="status mono reveal">
-            <span className="dot dot--live" /> {profile.status}
+    <>
+      <h2 className="section__title">{title}</h2>
+      <span className="section__subtitle">{sub}</span>
+    </>
+  );
+}
+
+function Home() {
+  return (
+    <section className="home section" id="home">
+      <div className="home__container container grid">
+        <div className="home__content grid">
+          <div className="home__social">
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="home__social-icon" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="home__social-icon" aria-label="GitHub"><Icon name="github" /></a>
+            <a href={profile.links.leetcode} target="_blank" rel="noreferrer" className="home__social-icon" aria-label="LeetCode"><Icon name="code" /></a>
           </div>
-          <h1 className="hero__title reveal">
-            {profile.name}
-            <span className="hero__role">{profile.role}</span>
-          </h1>
-          <p className="hero__headline reveal">{profile.headline}</p>
-          <p className="hero__summary reveal">{profile.summary}</p>
-          <div className="hero__cta reveal">
-            <a className="btn" href="#projects">See the work <Arrow width={16} height={16} /></a>
-            <a className="btn btn--ghost" href={profile.resume} target="_blank" rel="noreferrer">
-              Download résumé <Download width={16} height={16} />
-            </a>
-          </div>
-          <div className="socials reveal">
-            <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHub /> github</a>
-            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedIn /> linkedin</a>
-            <a href={profile.links.leetcode} target="_blank" rel="noreferrer" aria-label="LeetCode"><Code /> leetcode</a>
-          </div>
-        </div>
-        <div className="hero__demo reveal">
-          <InferenceDemo />
-        </div>
-      </div>
-      <div className="wrap">
-        <div className="stats reveal">
-          {stats.map((s) => (
-            <div key={s.label} className="stat">
-              <div className="stat__v">{s.value}</div>
-              <div className="stat__l">{s.label}</div>
+
+          <div className="home__img">
+            <div className="home__blob">
+              <Photo className="home__blob-img" />
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Experience() {
-  return (
-    <section id="work" className="section">
-      <div className="wrap">
-        <SectionHead idx="01" kicker="training_log" title="Experience" sub="Where the models met real data." />
-        <ol className="timeline">
-          {experience.map((e, i) => (
-            <li key={e.company} className={`tl reveal ${e.current ? 'tl--current' : ''}`}>
-              <div className="tl__meta mono">
-                <span className="tl__epoch">epoch {String(experience.length - i).padStart(2, '0')}</span>
-                <span>{e.period}</span>
-                <span className="tl__place">{e.place}</span>
-              </div>
-              <div className="tl__body">
-                <h3>
-                  {e.role} <span className="tl__at">@ {e.company}</span>
-                </h3>
-                <ul>
-                  {e.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-                <div className="chips">
-                  {e.tags.map((t) => <span key={t} className="chip">{t}</span>)}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function ProjectCard({ p, i }) {
-  return (
-    <article className={`proj card reveal ${p.featured ? 'proj--featured' : ''}`}>
-      <div className="proj__top mono">
-        <span>model_card / {String(i + 1).padStart(2, '0')}</span>
-        <span className="proj__kind">{p.kind}</span>
-      </div>
-      <h3 className="proj__name">{p.name}</h3>
-      <p className="proj__tagline">{p.tagline}</p>
-      <p className="proj__desc">{p.description}</p>
-      <div className="proj__metrics">
-        {p.metrics.map((m) => (
-          <div key={m.k} className="metric">
-            <span className="mono metric__k">{m.k}</span>
-            <span className="metric__v">{m.v}</span>
           </div>
-        ))}
-      </div>
-      <ul className="proj__hl">
-        {p.highlights.map((h) => <li key={h}>{h}</li>)}
-      </ul>
-      <div className="proj__foot">
-        <div className="chips">
-          {p.stack.map((t) => <span key={t} className="chip">{t}</span>)}
+
+          <div className="home__data">
+            <h1 className="home__title">Hi, I'm {profile.name}</h1>
+            <h3 className="home__subtitle">{profile.title}</h3>
+            <p className="home__description">{profile.keywords}</p>
+            <div className="home__btns">
+              <a href="#contact" className="button button--flex">Contact Me <Icon name="send" width={18} height={18} /></a>
+              <a href="#portfolio" className="button button--white button--flex">View Projects</a>
+            </div>
+          </div>
         </div>
-        <div className="proj__links">
-          {p.repo && <a href={p.repo} target="_blank" rel="noreferrer"><GitHub width={16} height={16} /> code</a>}
-          {p.live && <a href={p.live} target="_blank" rel="noreferrer"><Arrow width={16} height={16} /> live</a>}
+
+        <div className="home__scroll">
+          <a href="#about" className="home__scroll-button button--flex">
+            <Icon name="mouse" className="home__scroll-mouse" width={26} height={26} />
+            <span className="home__scroll-name">Scroll down</span>
+            <Icon name="down" width={16} height={16} className="home__scroll-arrow" />
+          </a>
         </div>
       </div>
-    </article>
+    </section>
   );
 }
 
-function Projects() {
+function About() {
   return (
-    <section id="projects" className="section section--alt">
-      <div className="wrap">
-        <SectionHead idx="02" kicker="model_registry" title="Selected projects" sub="Agents, predictive ML, computer vision — each shipped beyond a notebook." />
-        <div className="projects">
-          {projects.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}
+    <section className="about section" id="about">
+      <SectionTitle title="About Me" sub="My introduction" />
+      <div className="about__container container grid">
+        <Photo className="about__img" />
+        <div className="about__data">
+          <p className="about__description">{profile.about}</p>
+          <div className="about__info">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <span className="about__info-title">{s.value}</span>
+                <span className="about__info-name">{s.label.split('\n').map((l, i) => <span key={i}>{l}<br /></span>)}</span>
+              </div>
+            ))}
+          </div>
+          <div className="about__buttons">
+            <a download href={profile.resume} className="button button--flex">Download Résumé <Icon name="download" width={18} height={18} /></a>
+          </div>
         </div>
       </div>
     </section>
@@ -195,18 +170,158 @@ function Projects() {
 }
 
 function Skills() {
+  const [open, setOpen] = useState(0);
+  const half = Math.ceil(skills.length / 2);
+  const cols = [skills.slice(0, half), skills.slice(half)];
   return (
-    <section id="skills" className="section">
-      <div className="wrap">
-        <SectionHead idx="03" kicker="requirements.txt" title="Stack" sub="From feature engineering to a served endpoint." />
-        <div className="skills">
-          {skills.map((g) => (
-            <div key={g.group} className="skill reveal">
-              <h3 className="mono">{g.group}</h3>
-              <div className="chips">
-                {g.items.map((s) => <span key={s} className="chip">{s}</span>)}
-              </div>
+    <section className="skills section" id="skills">
+      <SectionTitle title="Skills" sub="My technical toolkit" />
+      <div className="skills__container container grid">
+        {cols.map((col, ci) => (
+          <div key={ci}>
+            {col.map((g, gi) => {
+              const idx = ci * half + gi;
+              const isOpen = open === idx;
+              return (
+                <div key={g.group} className={`skills__content ${isOpen ? 'skills__open' : 'skills__close'}`}>
+                  <button className="skills__header" onClick={() => setOpen(isOpen ? -1 : idx)}>
+                    <Icon name={g.icon} className="skills__icon" width={28} height={28} />
+                    <div>
+                      <h1 className="skills__title">{g.group}</h1>
+                      <span className="skills__subtitle">{g.note}</span>
+                    </div>
+                    <Icon name="down" className="skills__arrow" />
+                  </button>
+                  <div className="skills__list grid">
+                    {g.items.map(([name, pct]) => (
+                      <div key={name} className="skills__data">
+                        <div className="skills__titles">
+                          <h3 className="skills__name">{name}</h3>
+                          <span className="skills__number">{pct}%</span>
+                        </div>
+                        <div className="skills__bar">
+                          <span className="skills__percentage" style={{ width: isOpen ? `${pct}%` : 0 }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="experience section" id="experience">
+      <SectionTitle title="Experience" sub="Where I've applied ML in industry" />
+      <div className="container">
+        {experience.map((e) => (
+          <div key={e.company} className="exp">
+            <div className="exp__head">
+              <h3 className="exp__company">{e.company}</h3>
+              <span className="exp__role">{e.role} • {e.period} • {e.place}</span>
+              {e.summary && <p className="exp__summary">{e.summary}</p>}
             </div>
+            <div className="exp__grid">
+              {e.projects.map((p) => (
+                <div key={p.title} className="exp__card">
+                  <h4 className="exp__card-title"><Icon name={p.icon} className="exp__card-icon" /> {p.title}</h4>
+                  <p className="exp__card-text">{p.text}</p>
+                  <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Education() {
+  const [tab, setTab] = useState('academic');
+  const items = tab === 'academic' ? education : certifications;
+  return (
+    <section className="qualification section" id="education">
+      <SectionTitle title="Education" sub="My academic journey & certifications" />
+      <div className="qualification__container container">
+        <div className="qualification__tabs">
+          <button className={`qualification__button button--flex ${tab === 'academic' ? 'qualification__active' : ''}`} onClick={() => setTab('academic')}>
+            <Icon name="grad" className="qualification__icon" /> Academic
+          </button>
+          <button className={`qualification__button button--flex ${tab === 'certs' ? 'qualification__active' : ''}`} onClick={() => setTab('certs')}>
+            <Icon name="award" className="qualification__icon" /> Certifications
+          </button>
+        </div>
+        <div className="qualification__sections">
+          {items.map((it, i) => {
+            const body = (
+              <div>
+                <h3 className="qualification__title">{it.title}</h3>
+                <span className="qualification__subtitle">{it.place}</span>
+                {it.period && <div className="qualification__calendar">{it.period}</div>}
+                {it.note && <div className="qualification__note">{it.note}</div>}
+                {it.url && <a className="qualification__link" href={it.url} target="_blank" rel="noreferrer">View certificate <Icon name="ext" width={14} height={14} /></a>}
+              </div>
+            );
+            const marker = (
+              <div>
+                <span className="qualification__rounder" />
+                {i < items.length - 1 && <span className="qualification__line" />}
+              </div>
+            );
+            return (
+              <div key={it.title} className="qualification__data">
+                {i % 2 === 0 ? <>{body}{marker}<div /></> : <><div />{marker}{body}</>}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Portfolio() {
+  const [i, setI] = useState(0);
+  const n = projects.length;
+  const go = (d) => setI((x) => (x + d + n) % n);
+  return (
+    <section className="portfolio section" id="portfolio">
+      <SectionTitle title="Portfolio" sub="Most recent work" />
+      <div className="portfolio__container container">
+        <div className="portfolio__viewport">
+          <div className="portfolio__track" style={{ transform: `translateX(-${i * 100}%)` }}>
+            {projects.map((p, k) => (
+              <div key={p.title} className="portfolio__content grid" aria-hidden={k !== i}>
+                {p.image ? (
+                  <img src={p.image} alt={p.title} className="portfolio__img" />
+                ) : (
+                  <div className="portfolio__img portfolio__cover"><span>{p.cover}</span></div>
+                )}
+                <div className="portfolio__data">
+                  <h3 className="portfolio__title">{p.title}</h3>
+                  <p className="portfolio__description">{p.text}</p>
+                  <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                  <div className="portfolio__btns">
+                    {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="button button--flex button--small portfolio__button" tabIndex={k === i ? 0 : -1}>Live Demo <Icon name="arrow" width={16} height={16} /></a>}
+                    {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="button button--white button--flex button--small" tabIndex={k === i ? 0 : -1}>Code <Icon name="github" width={16} height={16} /></a>}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <button className="swiper-button swiper-button-prev" onClick={() => go(-1)} aria-label="Previous project"><Icon name="left" width={30} height={30} /></button>
+        <button className="swiper-button swiper-button-next" onClick={() => go(1)} aria-label="Next project"><Icon name="right" width={30} height={30} /></button>
+        <div className="swiper-pagination">
+          {projects.map((p, k) => (
+            <button key={p.title} className={`swiper-bullet ${k === i ? 'is-active' : ''}`} onClick={() => setI(k)} aria-label={`Show ${p.title}`} />
           ))}
         </div>
       </div>
@@ -214,93 +329,149 @@ function Skills() {
   );
 }
 
-function Education() {
+function Services() {
+  const [modal, setModal] = useState(-1);
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && setModal(-1);
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, []);
   return (
-    <section id="education" className="section section--alt">
-      <div className="wrap">
-        <SectionHead idx="04" kicker="pretraining" title="Education & certifications" />
-        <div className="edu">
-          <div className="card edu__main reveal">
-            <div className="mono edu__period">{education.period}</div>
-            <h3>{education.degree}</h3>
-            <p>{education.school}</p>
-            <div className="edu__score">{education.score}</div>
+    <section className="services section" id="services">
+      <SectionTitle title="Services" sub="What I can build for you" />
+      <div className="services__container container grid">
+        {services.map((s, i) => (
+          <div key={s.title} className="services__content">
+            <div>
+              <Icon name={s.icon} className="services__icon" width={32} height={32} />
+              <h3 className="services__title">{s.title.split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h3>
+            </div>
+            <button className="button button--flex button--small button--link services__button" onClick={() => setModal(i)}>
+              View More <Icon name="arrow" width={16} height={16} />
+            </button>
+            <div className={`services__modal ${modal === i ? 'active-modal' : ''}`} onClick={(e) => e.target === e.currentTarget && setModal(-1)}>
+              <div className="services__modal-content">
+                <h4 className="services__modal-title">{s.title.replace('\n', ' ')}</h4>
+                <button className="services__modal-close" onClick={() => setModal(-1)} aria-label="Close"><Icon name="close" /></button>
+                <ul className="services__modal-services grid">
+                  {s.points.map((pt) => (
+                    <li key={pt} className="services__modal-service"><Icon name="check" className="services__modal-icon" width={18} height={18} /><p>{pt}</p></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-          <ul className="certs reveal">
-            {certifications.map((c) => {
-              const inner = (
-                <>
-                  <span>{c.name}</span>
-                  <span className="mono certs__by">{c.by}</span>
-                </>
-              );
-              return (
-                <li key={c.name}>
-                  {c.url ? <a href={c.url} target="_blank" rel="noreferrer">{inner}<Arrow width={14} height={14} /></a> : <div>{inner}</div>}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        ))}
       </div>
     </section>
   );
 }
 
 function Contact() {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch { /* clipboard unavailable */ }
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const submit = (e) => {
+    e.preventDefault();
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject || 'Portfolio enquiry')}&body=${encodeURIComponent(body)}`;
   };
   return (
-    <section id="contact" className="section contact">
-      <div className="wrap">
-        <SectionHead idx="05" kicker="predict(next_step)" title="Let's build something that ships." sub={profile.openTo + '. Happy to talk about ML roles, internships or interesting problems.'} />
-        <div className="contact__row reveal">
-          <a className="contact__email" href={`mailto:${profile.email}`}>
-            <Mail width={22} height={22} /> {profile.email}
+    <section className="contact section" id="contact">
+      <SectionTitle title="Contact Me" sub="Get in touch" />
+      <div className="contact__container container grid">
+        <div>
+          <a className="contact__information" href={`mailto:${profile.email}`}>
+            <Icon name="mail" className="contact__icon" />
+            <div><h3 className="contact__title">Email</h3><span className="contact__subtitle">{profile.email}</span></div>
           </a>
-          <button className="btn btn--ghost btn--sm" onClick={copy}>
-            <Copy width={14} height={14} /> {copied ? 'copied' : 'copy'}
-          </button>
+          <a className="contact__information" href={`tel:${profile.phone.replace(/\s/g, '')}`}>
+            <Icon name="phone" className="contact__icon" />
+            <div><h3 className="contact__title">Call Me</h3><span className="contact__subtitle">{profile.phone}</span></div>
+          </a>
+          <div className="contact__information">
+            <Icon name="pin" className="contact__icon" />
+            <div><h3 className="contact__title">Location</h3><span className="contact__subtitle">{profile.location}</span></div>
+          </div>
         </div>
-        <div className="contact__meta mono reveal">
-          <span>{profile.location}</span>
-          <span>{profile.phone}</span>
-        </div>
-        <div className="socials socials--lg reveal">
-          <a href={profile.links.github} target="_blank" rel="noreferrer"><GitHub /> github.com/elan026</a>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer"><LinkedIn /> in/elango-kandhasamy</a>
-          <a href={profile.links.leetcode} target="_blank" rel="noreferrer"><Code /> leetcode/elan026</a>
-        </div>
+        <form className="contact__form grid" onSubmit={submit}>
+          <div className="contact__inputs grid">
+            <div className="contact__content">
+              <label className="contact__label" htmlFor="c-name">Name</label>
+              <input id="c-name" className="contact__input" required value={form.name} onChange={set('name')} />
+            </div>
+            <div className="contact__content">
+              <label className="contact__label" htmlFor="c-email">Email</label>
+              <input id="c-email" type="email" className="contact__input" required value={form.email} onChange={set('email')} />
+            </div>
+          </div>
+          <div className="contact__content">
+            <label className="contact__label" htmlFor="c-subj">Subject</label>
+            <input id="c-subj" className="contact__input" value={form.subject} onChange={set('subject')} />
+          </div>
+          <div className="contact__content">
+            <label className="contact__label" htmlFor="c-msg">Message</label>
+            <textarea id="c-msg" rows="6" className="contact__input" required value={form.message} onChange={set('message')} />
+          </div>
+          <div>
+            <button type="submit" className="button button--flex">Send Message <Icon name="send" width={18} height={18} /></button>
+          </div>
+        </form>
       </div>
     </section>
   );
 }
 
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer__bg">
+        <div className="footer__container container grid">
+          <div>
+            <h1 className="footer__title">{profile.fullName}</h1>
+            <span className="footer__subtitle">AI/ML Engineer</span>
+          </div>
+          <ul className="footer__links">
+            <li><a href="#services" className="footer__link">Services</a></li>
+            <li><a href="#portfolio" className="footer__link">Portfolio</a></li>
+            <li><a href="#contact" className="footer__link">Contact</a></li>
+          </ul>
+          <div className="footer__socials">
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="footer__social" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="footer__social" aria-label="GitHub"><Icon name="github" /></a>
+            <a href={profile.links.leetcode} target="_blank" rel="noreferrer" className="footer__social" aria-label="LeetCode"><Icon name="code" /></a>
+          </div>
+        </div>
+        <p className="footer__copy">&#169; {new Date().getFullYear()} {profile.fullName}. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}
+
+function ScrollUp() {
+  const show = useScrolled(560);
+  return (
+    <a href="#home" className={`scrollup ${show ? 'show-scroll' : ''}`} aria-label="Back to top">
+      <Icon name="up" className="scrollup__icon" />
+    </a>
+  );
+}
+
 export default function App() {
-  useReveal();
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <Experience />
-        <Projects />
+      <Header />
+      <main className="main">
+        <Home />
+        <About />
         <Skills />
+        <Experience />
         <Education />
+        <Portfolio />
+        <Services />
         <Contact />
       </main>
-      <footer className="footer">
-        <div className="wrap mono footer__inner">
-          <span>© {new Date().getFullYear()} {profile.fullName}</span>
-          <span>built with React + Vite</span>
-        </div>
-      </footer>
+      <Footer />
+      <ScrollUp />
     </>
   );
 }

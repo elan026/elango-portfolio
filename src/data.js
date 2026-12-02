@@ -3,197 +3,248 @@
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
-  name: 'Elango K',
+  name: 'Elango',
   fullName: 'Elango Kandhasamy',
-  role: 'AI/ML Engineer',
+  title: 'AI/ML Engineer — Predictive ML • LLM Agents • Computer Vision',
+  keywords: 'Ensemble Models • Feature Engineering • Time-series • Local LLMs • Tool Calling • FastAPI • Python',
   location: 'Erode, Tamil Nadu, India',
   email: 'elangokandhasamy284@gmail.com',
   phone: '+91 91235 78496',
   resume: '/Elango_K_Resume.pdf',
+  // Put your photo at public/profile.jpg — initials show until then.
+  photo: '/profile.jpg',
   links: {
     github: 'https://github.com/elan026',
     linkedin: 'https://linkedin.com/in/elango-kandhasamy',
     leetcode: 'https://leetcode.com/u/elan026',
   },
-  headline: 'I build ML systems that hold up after the notebook closes.',
-  summary:
-    'AI/ML engineering intern and final-year B.Tech AI & Data Science student. I work on industrial predictive ML — feature engineering, ensemble regression, chronological validation and inference pipelines — and I build local-LLM developer tools that are safe by design.',
-  status: 'AI/ML Engineer Intern @ LivNSense GreenOps',
-  openTo: 'Open to full-time AI/ML Engineer roles from 2027',
+  about:
+    'AI/ML engineering intern and final-year B.Tech AI & Data Science student. At LivNSense GreenOps I build industrial ML workflows that predict calcined petroleum coke quality from upstream and kiln process data — feature engineering, ensemble regression, chronological validation and inference preparation. Outside work I build local-LLM developer tools like AEGIS, a safety-first coding agent, and ship ML models inside real software.',
 };
 
 export const stats = [
-  { value: '96.86%', label: 'ROC-AUC on predictive-maintenance model' },
-  { value: '8', label: 'CPC quality targets modelled in production work' },
-  { value: '5', label: 'Ensemble model families benchmarked' },
-  { value: '8.4', label: 'CGPA · B.Tech AI & Data Science' },
+  { value: '96.8%', label: 'ROC-AUC\nbest model' },
+  { value: '04+', label: 'Shipped\nprojects' },
+  { value: '03', label: 'Industry\ninternships' },
+];
+
+// Levels are self-ratings (0–100) — adjust freely.
+export const skills = [
+  {
+    group: 'Machine Learning',
+    note: 'Core focus',
+    icon: 'brain',
+    items: [
+      ['Regression & Ensemble Models', 90],
+      ['Feature Engineering', 88],
+      ['Model Evaluation & Validation', 88],
+      ['Time-series / Process Data', 82],
+      ['XGBoost · CatBoost · LightGBM', 85],
+    ],
+  },
+  {
+    group: 'Deep Learning & CV',
+    note: 'Applied',
+    icon: 'eye',
+    items: [
+      ['PyTorch', 75],
+      ['TensorFlow / Keras', 75],
+      ['OpenCV & Computer Vision', 78],
+    ],
+  },
+  {
+    group: 'LLM & AI Engineering',
+    note: 'Agents & tools',
+    icon: 'spark',
+    items: [
+      ['Ollama & Local LLMs', 85],
+      ['Tool Calling & Agents', 85],
+      ['Pydantic / Structured Output', 80],
+    ],
+  },
+  {
+    group: 'Programming',
+    note: 'Daily drivers',
+    icon: 'code',
+    items: [
+      ['Python', 92],
+      ['SQL', 82],
+      ['Java', 65],
+    ],
+  },
+  {
+    group: 'Backend & Data',
+    note: 'Serving models',
+    icon: 'server',
+    items: [
+      ['FastAPI / Flask', 85],
+      ['Django REST', 78],
+      ['MySQL · PostgreSQL · MongoDB', 78],
+    ],
+  },
+  {
+    group: 'Tools & Platforms',
+    note: 'Workflow',
+    icon: 'tool',
+    items: [
+      ['pandas · NumPy · scikit-learn', 92],
+      ['Git · Linux · Docker', 80],
+      ['Jupyter · Dataiku · pytest', 82],
+    ],
+  },
 ];
 
 export const experience = [
   {
-    role: 'AI/ML Engineer Intern',
     company: 'LivNSense GreenOps Pvt. Ltd.',
+    role: 'AI/ML Engineer Intern',
+    period: 'Aug 2026 – Present',
     place: 'Bengaluru',
-    period: 'Aug 2026 — Present',
-    current: true,
-    points: [
-      'Build industrial ML workflows that predict Calcined Petroleum Coke (CPC) quality from upstream Green Petroleum Coke measurements and rotary-kiln process data.',
-      'Train and evaluate models for HGI, sulphur, moisture, VMC, coarse, fines, VBD and real density with Python, pandas, NumPy and scikit-learn.',
-      'Benchmark Random Forest, Extra Trees, XGBoost, CatBoost and LightGBM; evaluate with MAE, RMSE, R² and feature-importance analysis.',
-      'Use chronological validation and distribution-shift diagnostics to measure future-period generalisation instead of trusting random splits.',
-      'Prepare inference workflows: feature mapping, engineered-feature dependencies, prediction checks, constraint comparisons and VMC unit conversion.',
+    summary:
+      'Industrial ML workflows predicting Calcined Petroleum Coke (CPC) quality from upstream Green Petroleum Coke measurements and rotary-kiln process data.',
+    projects: [
+      {
+        title: 'CPC Quality Prediction',
+        icon: 'chart',
+        text: 'Models for HGI, sulphur, moisture, VMC, coarse, fines, VBD and real density using Python, pandas, NumPy and scikit-learn.',
+        tags: ['Regression', 'scikit-learn', 'Process Data'],
+      },
+      {
+        title: 'Ensemble Benchmarking',
+        icon: 'layers',
+        text: 'Benchmarked Random Forest, Extra Trees, XGBoost, CatBoost and LightGBM with MAE, RMSE, R² and feature-importance analysis.',
+        tags: ['XGBoost', 'CatBoost', 'LightGBM'],
+      },
+      {
+        title: 'Chronological Validation',
+        icon: 'clock',
+        text: 'Time-ordered validation and distribution-shift diagnostics to measure future-period generalisation instead of trusting random splits.',
+        tags: ['Validation', 'Drift', 'Diagnostics'],
+      },
+      {
+        title: 'Inference Workflow',
+        icon: 'flow',
+        text: 'Feature mapping, engineered-feature dependencies, prediction checks, constraint comparisons and VMC unit conversion for deployment.',
+        tags: ['Inference', 'Pipelines', 'Dataiku'],
+      },
     ],
-    tags: ['scikit-learn', 'XGBoost', 'CatBoost', 'LightGBM', 'Time-series', 'Dataiku'],
   },
   {
-    role: 'Data Analyst Intern',
     company: 'SAN Technovation Pvt. Ltd.',
-    place: 'Perundurai',
+    role: 'Data Analyst Intern',
     period: 'Jul 2025',
-    points: [
-      'Cleaned and analysed datasets with Python and SQL; built dashboards for visualisation and reporting.',
-      'Summarised analysis into insights that supported business decisions.',
+    place: 'Perundurai',
+    projects: [
+      {
+        title: 'Data Analysis & Dashboards',
+        icon: 'chart',
+        text: 'Cleaned and analysed datasets with Python and SQL; built dashboards and summarised insights to support business decisions.',
+        tags: ['Python', 'SQL', 'Dashboards'],
+      },
     ],
-    tags: ['Python', 'SQL', 'Dashboards'],
   },
   {
-    role: 'Project Intern',
     company: 'ShenAi Private Solutions',
+    role: 'Project Intern',
+    period: 'Aug 2024 – Oct 2024',
     place: 'Erode',
-    period: 'Aug 2024 — Oct 2024',
-    points: [
-      'Contributed to a real-time speech-to-text application built on deep-learning techniques.',
-      'Supported audio preprocessing, model integration and Python pipeline development.',
+    projects: [
+      {
+        title: 'Real-time Speech-to-Text',
+        icon: 'wave',
+        text: 'Contributed to a deep-learning speech-to-text application — audio preprocessing, model integration and Python pipeline development.',
+        tags: ['Deep Learning', 'Audio', 'Python'],
+      },
     ],
-    tags: ['Deep Learning', 'Speech', 'Audio'],
   },
 ];
 
-// Add `live` / `repo` URLs where available — buttons only render when set.
+export const education = [
+  {
+    title: 'B.Tech — Artificial Intelligence and Data Science',
+    place: 'Nandha Engineering College, Erode',
+    period: 'Sep 2023 – Apr 2027',
+    note: 'CGPA 8.4 / 10',
+  },
+];
+
+export const certifications = [
+  { title: 'Python 101 for Data Science', place: 'Cognitive Class', url: 'https://courses.cognitiveclass.ai/certificates/d99341bca67041bba6aca2bf94ed0baa' },
+  { title: 'AI for Everyone', place: 'DeepLearning.AI', url: 'https://www.coursera.org/account/accomplishments/verify/96J8L93CW6O6' },
+  { title: 'Cloud Computing', place: 'NPTEL', url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs107/Course/NPTEL25CS107S45600079810481934.pdf' },
+  { title: 'Python Problem Solving (Basic)', place: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/657d2ed794f6' },
+  { title: 'GenAI Mastery Workshop', place: 'NxtWave', url: 'https://cdn1.ccbp.in/misc/Buildathon-CertificateOfAppreciation/RNIVW5CWQI.png' },
+];
+
+// `image`: optional screenshot in public/ (e.g. '/projects/aegis.png'). A styled cover shows otherwise.
 export const projects = [
   {
-    id: 'aegis',
-    name: 'AEGIS',
-    kind: 'AI Engineering · Agents',
-    tagline: 'Safety-first AI coding agent running on local LLMs.',
-    description:
-      'A local-LLM coding agent with a bounded tool-calling loop, sandboxed execution and 10+ tools covering filesystem, code search, terminal, Python and Git. Every risky action is gated, and every "done" must be backed by test evidence.',
-    highlights: [
-      'Workspace path validation, permission levels, command allowlists, timeouts and output limits',
-      'Approval-gated Git commits and automated repair handling',
-      'Multi-step planning, structured reports and persistent project memory',
-      'Offline benchmark harness scoring task completion, tests and unnecessary file changes',
-    ],
-    metrics: [
-      { k: 'tools', v: '10+' },
-      { k: 'runtime', v: 'Ollama' },
-      { k: 'verify', v: 'test-evidence' },
-    ],
-    stack: ['Python', 'Ollama', 'Pydantic', 'PyYAML', 'pytest'],
-    repo: '',
+    title: 'AEGIS — Safety-First AI Coding Agent',
+    text: 'Local-LLM coding agent with a bounded tool-calling loop, sandboxed execution and 10+ tools for filesystem, code search, terminal, Python and Git. Permission levels, command allowlists, approval-gated commits, test-evidence verification and an offline benchmark harness.',
+    tags: ['Python', 'Ollama', 'Pydantic', 'pytest'],
+    cover: 'AEGIS',
+    image: '',
     live: '',
-    featured: true,
+    repo: '',
   },
   {
-    id: 'pdm',
-    name: 'Predictive Maintenance & Model Monitoring',
-    kind: 'Classical ML · MLOps',
-    tagline: 'Real-time machine-failure risk with a live monitoring dashboard.',
-    description:
-      'Random Forest classifier trained on the AI4I 2020 dataset to estimate machine failure risk from temperature, rotational speed, torque and tool wear — served through Django REST and visualised in a React dashboard with live telemetry and simulation controls.',
-    highlights: [
-      'Threshold tuned to 0.30 to favour recall on costly failures',
-      'Real-time inference API returning failure probabilities per reading',
-      'Dashboard: machine health, telemetry, prediction history and alerts',
-      'Sensor simulation workflow for demoing failure scenarios',
-    ],
-    metrics: [
-      { k: 'ROC-AUC', v: '96.86%' },
-      { k: 'recall', v: '78.43%' },
-      { k: 'threshold', v: '0.30' },
-    ],
-    stack: ['scikit-learn', 'Django REST', 'React', 'PostgreSQL', 'Supabase', 'Render'],
-    repo: '',
+    title: 'Predictive Maintenance & ML Monitoring',
+    text: 'Random Forest on the AI4I 2020 dataset predicting machine failure from temperature, speed, torque and tool wear — 96.86% ROC-AUC, 78.43% recall at a 0.30 threshold. Django REST inference with a React live-telemetry dashboard.',
+    tags: ['scikit-learn', 'Django REST', 'React', 'PostgreSQL'],
+    cover: 'PdM',
+    image: '',
     live: 'https://ai-powered-predictive-maintenance-r.vercel.app/',
-    featured: true,
+    repo: '',
   },
   {
-    id: 'msand',
-    name: 'M-Sand Quality Monitoring',
-    kind: 'Computer Vision · IoT',
-    tagline: 'AI-enabled industrial quality inspection for manufactured sand.',
-    description:
-      'End-to-end quality monitoring platform combining IoT capture, computer-vision classification and a Flask inference backend, with a React front end for operators.',
-    highlights: [
-      'Backend APIs for real-time image classification',
-      'ML models integrated into production software',
-      'Architecture designed for industrial deployment',
-    ],
-    metrics: [
-      { k: 'task', v: 'image cls.' },
-      { k: 'serving', v: 'Flask API' },
-    ],
-    stack: ['OpenCV', 'Flask', 'React', 'SQLite', 'IoT'],
-    repo: '',
+    title: 'M-Sand Quality Monitoring (AI + IoT)',
+    text: 'End-to-end industrial quality-monitoring platform with computer-vision image classification, Flask inference APIs, SQLite storage and a React operator UI.',
+    tags: ['OpenCV', 'Flask', 'React', 'IoT'],
+    cover: 'CV',
+    image: '',
     live: '',
-  },
-  {
-    id: 'urudhunai',
-    name: 'Urudhunai',
-    kind: 'Full-stack · Live',
-    tagline: 'Hyperlocal community resource network.',
-    description:
-      'Production full-stack platform connecting communities with essential resources — secure auth, REST APIs and a responsive React front end, deployed cloud-native.',
-    highlights: [
-      'Secure authentication and RESTful APIs with Node.js and Express',
-      'Deployed on Vercel and Render',
-    ],
-    metrics: [{ k: 'status', v: 'live' }],
-    stack: ['React', 'Node.js', 'Express', 'Vercel', 'Render'],
     repo: '',
+  },
+  {
+    title: 'Urudhunai — Hyperlocal Resource Network',
+    text: 'Production full-stack platform connecting communities with essential resources — secure auth, REST APIs with Node/Express and a responsive React front end on Vercel and Render.',
+    tags: ['React', 'Node.js', 'Express'],
+    cover: 'UR',
+    image: '',
     live: 'https://uruthunaiplatform.vercel.app/',
+    repo: '',
   },
 ];
 
-export const skills = [
+export const services = [
   {
-    group: 'Machine Learning',
-    items: ['scikit-learn', 'XGBoost', 'CatBoost', 'LightGBM', 'Random Forest', 'Extra Trees', 'Ensemble learning', 'Regression'],
+    title: 'Predictive ML\nModelling',
+    icon: 'chart',
+    points: [
+      'Regression & classification on tabular / process data',
+      'Ensemble benchmarking (RF, XGBoost, CatBoost, LightGBM)',
+      'Feature engineering with domain constraints',
+      'Chronological validation & drift diagnostics',
+    ],
   },
   {
-    group: 'Deep Learning & CV',
-    items: ['PyTorch', 'TensorFlow', 'Keras', 'OpenCV', 'Computer vision'],
+    title: 'LLM Agents &\nAI Tooling',
+    icon: 'spark',
+    points: [
+      'Local-LLM apps with Ollama',
+      'Tool-calling agents with safety guardrails',
+      'Structured outputs with Pydantic',
+      'Evaluation harnesses for agent tasks',
+    ],
   },
   {
-    group: 'Data & Evaluation',
-    items: ['pandas', 'NumPy', 'Feature engineering', 'Time-series / process data', 'Chronological validation', 'Distribution-shift diagnostics', 'MAE · RMSE · R²'],
+    title: 'Model Deployment\n& APIs',
+    icon: 'server',
+    points: [
+      'Inference APIs with FastAPI, Flask or Django REST',
+      'Monitoring dashboards for model predictions',
+      'Dockerised services on Linux',
+      'Computer-vision pipelines into production apps',
+    ],
   },
-  {
-    group: 'LLM & AI Engineering',
-    items: ['Ollama', 'Local LLMs', 'Tool calling', 'Agents', 'Pydantic'],
-  },
-  {
-    group: 'Serving & Backend',
-    items: ['FastAPI', 'Flask', 'Django REST', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'],
-  },
-  {
-    group: 'Languages & Tools',
-    items: ['Python', 'SQL', 'Java', 'Docker', 'Git', 'Linux', 'pytest', 'Jupyter', 'Dataiku'],
-  },
-];
-
-export const education = {
-  degree: 'B.Tech, Artificial Intelligence and Data Science',
-  school: 'Nandha Engineering College, Erode',
-  period: 'Sep 2023 — Apr 2027',
-  score: 'CGPA 8.4 / 10',
-};
-
-// Add certificate URLs in `url` to make them clickable.
-export const certifications = [
-  { name: 'Python 101 for Data Science', by: 'Cognitive Class', url: 'https://courses.cognitiveclass.ai/certificates/d99341bca67041bba6aca2bf94ed0baa' },
-  { name: 'AI for Everyone', by: 'DeepLearning.AI', url: 'https://www.coursera.org/account/accomplishments/verify/96J8L93CW6O6' },
-  { name: 'Cloud Computing', by: 'NPTEL', url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs107/Course/NPTEL25CS107S45600079810481934.pdf' },
-  { name: 'Python Problem Solving (Basic)', by: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/657d2ed794f6' },
-  { name: 'GenAI Mastery Workshop', by: 'NxtWave', url: 'https://cdn1.ccbp.in/misc/Buildathon-CertificateOfAppreciation/RNIVW5CWQI.png' },
 ];
