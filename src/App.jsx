@@ -8,7 +8,7 @@ const NAV = [
   ['skills', 'Skills'],
   ['experience', 'Experience'],
   ['education', 'Education'],
-  ['portfolio', 'Portfolio'],
+  ['projects', 'Projects'],
   ['services', 'Services'],
   ['contact', 'Contact'],
 ];
@@ -127,7 +127,7 @@ function Home() {
             <p className="home__description">{profile.keywords}</p>
             <div className="home__btns">
               <a href="#contact" className="button button--flex">Contact Me <Icon name="send" width={18} height={18} /></a>
-              <a href="#portfolio" className="button button--white button--flex">View Projects</a>
+              <a href="#projects" className="button button--white button--flex">View Projects</a>
             </div>
           </div>
         </div>
@@ -287,29 +287,29 @@ function Education() {
   );
 }
 
-function Portfolio() {
+function Projects() {
   const [i, setI] = useState(0);
   const n = projects.length;
   const go = (d) => setI((x) => (x + d + n) % n);
   return (
-    <section className="portfolio section" id="portfolio">
-      <SectionTitle title="Portfolio" sub="Most recent work" />
-      <div className="portfolio__container container">
-        <div className="portfolio__viewport">
-          <div className="portfolio__track" style={{ transform: `translateX(-${i * 100}%)` }}>
+    <section className="projects section" id="projects">
+      <SectionTitle title="Projects" sub="Most recent work" />
+      <div className="projects__container container">
+        <div className="projects__viewport">
+          <div className="projects__track" style={{ transform: `translateX(-${i * 100}%)` }}>
             {projects.map((p, k) => (
-              <div key={p.title} className="portfolio__content grid" aria-hidden={k !== i}>
+              <div key={p.title} className="projects__content grid" aria-hidden={k !== i}>
                 {p.image ? (
-                  <img src={p.image} alt={p.title} className="portfolio__img" />
+                  <img src={p.image} alt={p.title} className="projects__img" />
                 ) : (
-                  <div className="portfolio__img portfolio__cover"><span>{p.cover}</span></div>
+                  <div className="projects__img projects__cover"><span>{p.cover}</span></div>
                 )}
-                <div className="portfolio__data">
-                  <h3 className="portfolio__title">{p.title}</h3>
-                  <p className="portfolio__description">{p.text}</p>
+                <div className="projects__data">
+                  <h3 className="projects__title">{p.title}</h3>
+                  <p className="projects__description">{p.text}</p>
                   <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-                  <div className="portfolio__btns">
-                    {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="button button--flex button--small portfolio__button" tabIndex={k === i ? 0 : -1}>Live Demo <Icon name="arrow" width={16} height={16} /></a>}
+                  <div className="projects__btns">
+                    {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="button button--flex button--small projects__button" tabIndex={k === i ? 0 : -1}>Live Demo <Icon name="arrow" width={16} height={16} /></a>}
                     {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="button button--white button--flex button--small" tabIndex={k === i ? 0 : -1}>Code <Icon name="github" width={16} height={16} /></a>}
                   </div>
                 </div>
@@ -373,7 +373,7 @@ function Contact() {
   const submit = (e) => {
     e.preventDefault();
     const body = `${form.message}\n\n— ${form.name} (${form.email})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject || 'Portfolio enquiry')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject || 'Projects enquiry')}&body=${encodeURIComponent(body)}`;
   };
   return (
     <section className="contact section" id="contact">
@@ -432,7 +432,7 @@ function Footer() {
           </div>
           <ul className="footer__links">
             <li><a href="#services" className="footer__link">Services</a></li>
-            <li><a href="#portfolio" className="footer__link">Portfolio</a></li>
+            <li><a href="#projects" className="footer__link">Projects</a></li>
             <li><a href="#contact" className="footer__link">Contact</a></li>
           </ul>
           <div className="footer__socials">
@@ -466,7 +466,7 @@ export default function App() {
         <Skills />
         <Experience />
         <Education />
-        <Portfolio />
+        <Projects />
         <Services />
         <Contact />
       </main>
