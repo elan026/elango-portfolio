@@ -6,7 +6,7 @@
 export const profile = {
   name: 'Elango',
   fullName: 'Elango Kandhasamy',
-  title: 'AI/ML Engineer — Industrial ML • Predictive Analytics • AI Agents',
+  title: 'AI/ML Engineer',
   keywords: 'Industrial AI/ML • Predictive Modeling • Feature Engineering • Ensemble Learning • Time-series & Process Data • Local LLMs • Python',
   location: 'Erode, Tamil Nadu, India',
   email: 'elangokandhasamy284@gmail.com',
@@ -244,7 +244,7 @@ export const projects = [
     cover: 'AEGIS',
     image: '',
     live: '',
-    repo: '',
+    repo: 'https://github.com/elan026/AI-Coding-Agent',
   },
   {
     title: 'Predictive Maintenance & Real-Time ML Monitoring',
@@ -253,7 +253,7 @@ export const projects = [
     cover: 'PdM',
     image: '',
     live: 'https://ai-powered-predictive-maintenance-r.vercel.app/',
-    repo: '',
+    repo: 'https://github.com/elan026/AI-Powered-Predictive-Maintenance-Real-Time-CNC-Machine-Health-Monitoring-System',
   },
   {
     title: 'Urudhunai — Hyperlocal Community Resource Network',
@@ -262,16 +262,75 @@ export const projects = [
     cover: 'UR',
     image: '',
     live: 'https://uruthunaiplatform.vercel.app/',
-    repo: '',
+    repo: 'https://github.com/elan026/uruthunai-hyperlocal-resource-network',
   },
   {
-    title: 'AI-Powered IoT Solution for M-Sand Quality Monitoring',
-    text: 'Developed an AI-enabled industrial quality-monitoring platform using React, Flask, SQLite and computer vision. Built backend APIs for real-time image classification, integrated ML models into software, and designed an architecture for industrial deployment.',
-    tags: ['AI/ML', 'Computer Vision', 'Flask', 'React', 'SQLite', 'IoT'],
-    cover: 'CV',
+    title: 'AI-Powered IoT M-Sand Quality Monitoring System',
+    text: 'Developed an IoT-enabled prototype for M-Sand quality monitoring using ESP32 sensors and a Flask backend. Integrated DHT22, capacitive moisture and HX711 load-cell sensors for collecting operational readings and transmitting them to the backend. Implemented a real-time dashboard with SQLite storage and a MobileNetV2-based regression workflow for fineness modulus prediction from images.',
+    tags: ['Python', 'Flask', 'TensorFlow', 'MobileNetV2', 'ESP32', 'IoT', 'Computer Vision', 'SQLite'],
+    cover: 'IOT',
     image: '',
     live: '',
-    repo: '',
+    repo: 'https://github.com/elan026/msand_project',
+  },
+  {
+    title: 'Hospital Management System (HMS) Dashboard',
+    text: 'Developed a full-stack Hospital Management System using React, Node.js, Express.js and MySQL. Built a centralized dashboard to manage hospital operations, integrate backend REST APIs, and organize patient and administrative data. Containerized the application using Docker and explored Kubernetes-based deployment for scalable application management.',
+    tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'REST APIs', 'Docker', 'Kubernetes'],
+    cover: 'HMS',
+    image: '',
+    live: 'https://hms-dashboard-one.vercel.app',
+    repo: 'https://github.com/elan026/hms_dashboard',
+  },
+
+  {
+    title: 'Multilingual Speech-to-Text Web Application',
+    text: 'Developed a speech-to-text application supporting real-time transcription in multiple Indian languages, including Tamil, Hindi, Telugu, Kannada and Malayalam. Implemented microphone-based speech recognition, audio upload and transcription workflows, with an additional Whisper-based transcription pipeline using Hugging Face. Integrated language selection, transcript translation and downloadable transcription documents through web interfaces.',
+    tags: ['Python', 'Flask', 'Streamlit', 'Whisper', 'Hugging Face', 'Speech Recognition', 'NLP'],
+    cover: 'S2T',
+    image: '',
+    live: 'https://spch-2-txt.streamlit.app/',
+    repo: 'https://github.com/elan026/S2T',
+  },
+
+  {
+    title: 'Resource-Aware ETA Prediction — Guideline Layer',
+    text: 'Implemented a research-oriented proof of concept for a resource-aware monitoring layer that operates alongside ETA prediction models. Developed monitoring, threshold checking, warning and logging modules to track CPU, memory, battery and bandwidth usage during inference. Built a closed-loop orchestration workflow with model comparison, resource profiling, alerts, JSONL logging, experiment reports and an interactive FastAPI dashboard for live simulation.',
+    tags: ['Python', 'Machine Learning', 'FastAPI', 'scikit-learn', 'XGBoost', 'Resource Monitoring', 'Data Visualization'],
+    cover: 'ETA',
+    image: '',
+    live: '',
+    repo: 'https://github.com/elan026/research_experiment',
+  },
+
+  {
+    title: 'Student360 — Comprehensive Student Management System',
+    text: 'Developed a full-stack educational management platform with dedicated Admin, Faculty and Student applications. Implemented role-based access control, student and faculty onboarding, academic progress tracking and dynamic dashboards. Built the backend using Node.js and Express with MySQL, JWT authentication and Joi validation, with Redis caching and Docker-based deployment support.',
+    tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'JWT', 'RBAC', 'Redis', 'Docker', 'Kubernetes'],
+    cover: 'S360',
+    image: '',
+    live: '',
+    repo: 'https://github.com/elan026/student-360',
+  },
+
+  {
+    title: 'RAG-Based AI Document Assistant',
+    text: 'Built a Retrieval-Augmented Generation chatbot that allows users to upload PDF documents and ask context-aware questions. Implemented document text extraction, text chunking, embedding generation and FAISS vector indexing, with Ollama-powered LLaMA models for answering questions using retrieved document context. Developed an interactive Streamlit interface for document-based question answering.',
+    tags: ['Python', 'RAG', 'LangChain', 'FAISS', 'Ollama', 'LLaMA', 'Streamlit'],
+    cover: 'RAG',
+    image: '',
+    live: '',
+    repo: 'https://github.com/elan026/RAG_AI_Chatbot',
+  },
+
+  {
+    title: 'Geospatial File Measurement API',
+    text: 'Developed a FastAPI-based geospatial processing service that accepts zipped ESRI Shapefiles and KML files, extracts geographic features and calculates spatial measurements. Implemented coordinate reference system handling and dynamic UTM projection to calculate polygon areas in square meters and line lengths in meters. Designed modular file parsers, metadata storage, validation, structured API responses and automated tests.',
+    tags: ['Python', 'FastAPI', 'Geospatial', 'Shapefile', 'KML', 'CRS', 'Pydantic', 'Docker'],
+    cover: 'GIS',
+    image: '',
+    live: '',
+    repo: 'https://github.com/elan026/Geospatial-File-Measurement-API',
   },
 ];
 
