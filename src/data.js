@@ -1,12 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 // All portfolio content lives here. Edit this file to update the site.
+// Content aligned with the updated December 2026 resume.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
   name: 'Elango',
   fullName: 'Elango Kandhasamy',
-  title: 'AI/ML Engineer — Predictive ML • LLM Agents • Computer Vision',
-  keywords: 'Ensemble Models • Feature Engineering • Time-series • Local LLMs • Tool Calling • FastAPI • Python',
+  title: 'AI/ML Engineer — Industrial ML • Predictive Analytics • AI Agents',
+  keywords: 'Industrial AI/ML • Predictive Modeling • Feature Engineering • Ensemble Learning • Time-series & Process Data • Local LLMs • Python',
   location: 'Erode, Tamil Nadu, India',
   email: 'elangokandhasamy284@gmail.com',
   phone: '+91 91235 78496',
@@ -20,12 +21,12 @@ export const profile = {
     leetcode: 'https://leetcode.com/u/elan026',
   },
   about:
-    'AI/ML engineering intern and final-year B.Tech AI & Data Science student. At LivNSense GreenOps I build industrial ML workflows that predict calcined petroleum coke quality from upstream and kiln process data — feature engineering, ensemble regression, chronological validation and inference preparation. Outside work I build local-LLM developer tools like AEGIS, a safety-first coding agent, and ship ML models inside real software.',
+    'AI/ML Engineer Intern and B.Tech Artificial Intelligence and Data Science student with hands-on experience developing machine learning workflows for industrial applications in petroleum refining. Skilled in Python, data preprocessing, feature engineering, ensemble learning, model evaluation, and time-series/process data analysis. At LivNSense GreenOps, I work on CPC quality prediction and DCU heater fouling monitoring and energy-optimization workflows using multi-year industrial historian data. I also build AI-powered applications and local-LLM developer tools, including AEGIS, a safety-first AI coding agent.',
 };
 
 export const stats = [
-  { value: '96.8%', label: 'ROC-AUC\nbest model' },
-  { value: '04+', label: 'Shipped\nprojects' },
+  { value: '96.86%', label: 'ROC-AUC\npredictive maintenance' },
+  { value: '04+', label: 'Featured\nprojects' },
   { value: '03', label: 'Industry\ninternships' },
 ];
 
@@ -36,26 +37,28 @@ export const skills = [
     note: 'Core focus',
     icon: 'brain',
     items: [
-      ['Regression & Ensemble Models', 90],
+      ['Regression & Classification', 90],
+      ['Ensemble Learning', 90],
       ['Feature Engineering', 88],
       ['Model Evaluation & Validation', 88],
-      ['Time-series / Process Data', 82],
-      ['XGBoost · CatBoost · LightGBM', 85],
+      ['Time-series / Process Data Analysis', 82],
     ],
   },
   {
-    group: 'Deep Learning & CV',
-    note: 'Applied',
-    icon: 'eye',
+    group: 'ML Frameworks & Models',
+    note: 'Applied modelling',
+    icon: 'layers',
     items: [
-      ['PyTorch', 75],
-      ['TensorFlow / Keras', 75],
-      ['OpenCV & Computer Vision', 78],
+      ['scikit-learn', 90],
+      ['XGBoost · CatBoost · LightGBM', 85],
+      ['Random Forest · Extra Trees', 88],
+      ['TensorFlow · PyTorch · Keras', 75],
+      ['OpenCV', 78],
     ],
   },
   {
-    group: 'LLM & AI Engineering',
-    note: 'Agents & tools',
+    group: 'AI Engineering',
+    note: 'LLMs & agent tooling',
     icon: 'spark',
     items: [
       ['Ollama & Local LLMs', 85],
@@ -64,33 +67,34 @@ export const skills = [
     ],
   },
   {
-    group: 'Programming',
-    note: 'Daily drivers',
+    group: 'Programming & Data Analysis',
+    note: 'Languages & libraries',
     icon: 'code',
     items: [
       ['Python', 92],
       ['SQL', 82],
       ['Java', 65],
+      ['pandas · NumPy', 92],
     ],
   },
   {
-    group: 'Backend & Data',
-    note: 'Serving models',
+    group: 'Backend & Databases',
+    note: 'APIs & application development',
     icon: 'server',
     items: [
-      ['FastAPI / Flask', 85],
-      ['Django REST', 78],
-      ['MySQL · PostgreSQL · MongoDB', 78],
+      ['Flask · FastAPI · Django', 85],
+      ['REST APIs', 85],
+      ['MySQL · MongoDB · SQLite', 78],
     ],
   },
   {
     group: 'Tools & Platforms',
-    note: 'Workflow',
+    note: 'Development workflow',
     icon: 'tool',
     items: [
-      ['pandas · NumPy · scikit-learn', 92],
+      ['Dataiku DSS · Jupyter', 82],
       ['Git · Linux · Docker', 80],
-      ['Jupyter · Dataiku · pytest', 82],
+      ['pytest', 78],
     ],
   },
 ];
@@ -102,59 +106,93 @@ export const experience = [
     period: 'Aug 2026 – Present',
     place: 'Bengaluru',
     summary:
-      'Industrial ML workflows predicting Calcined Petroleum Coke (CPC) quality from upstream Green Petroleum Coke measurements and rotary-kiln process data.',
+      'Developing industrial AI/ML workflows across petroleum-refining applications, with a focus on Calcined Petroleum Coke (CPC) quality prediction and Delayed Coker Unit (DCU) heater fouling monitoring and energy optimization.',
     projects: [
       {
         title: 'CPC Quality Prediction',
         icon: 'chart',
-        text: 'Models for HGI, sulphur, moisture, VMC, coarse, fines, VBD and real density using Python, pandas, NumPy and scikit-learn.',
-        tags: ['Regression', 'scikit-learn', 'Process Data'],
+        text: 'Developing predictive models for HGI, sulphur, moisture, VMC, coarse, fines, VBD and real density using upstream Green Petroleum Coke (GPC) measurements and rotary-kiln process data.',
+        tags: ['Regression', 'CPC / GPC', 'Process Data'],
       },
       {
-        title: 'Ensemble Benchmarking',
+        title: 'Ensemble Model Benchmarking',
         icon: 'layers',
-        text: 'Benchmarked Random Forest, Extra Trees, XGBoost, CatBoost and LightGBM with MAE, RMSE, R² and feature-importance analysis.',
-        tags: ['XGBoost', 'CatBoost', 'LightGBM'],
+        text: 'Benchmarking Random Forest, Extra Trees, XGBoost, CatBoost and LightGBM with MAE, RMSE, R² and feature-importance analysis using Python, pandas, NumPy and scikit-learn.',
+        tags: ['Random Forest', 'XGBoost', 'CatBoost', 'LightGBM'],
       },
       {
-        title: 'Chronological Validation',
-        icon: 'clock',
-        text: 'Time-ordered validation and distribution-shift diagnostics to measure future-period generalisation instead of trusting random splits.',
-        tags: ['Validation', 'Drift', 'Diagnostics'],
+        title: 'DCU Heater Data Engineering',
+        icon: 'layers',
+        text: 'Processing 2021–2026 historian datasets with 5-minute operating data across six heater passes, including flow, pressure, COT, TMT, fuel-gas consumption and combustion parameters. Preparing ML-ready data through PI tag standardization, data-quality assessment and missing-value imputation using Dataiku DSS and Python.',
+        tags: ['Dataiku DSS', 'Historian Data', 'Data Quality'],
       },
       {
-        title: 'Inference Workflow',
+        title: 'Heater Fouling & Thermal Analysis',
+        icon: 'chart',
+        text: 'Performing pass-wise thermal and operating-condition analysis, engineering tube-metal temperature differentials, and using Pearson, Spearman and quantile-based correlation analysis to investigate heater performance and fouling behavior.',
+        tags: ['Feature Engineering', 'Correlation Analysis', 'Thermal Analysis'],
+      },
+      {
+        title: 'Predictive Monitoring Methodologies',
+        icon: 'chart',
+        text: 'Developing ML methodologies for heater fouling severity estimation, anomaly detection, run-length forecasting and fuel-consumption prediction, with operating-condition normalization and chronological validation.',
+        tags: ['Anomaly Detection', 'Forecasting', 'Chronological Validation'],
+      },
+      {
+        title: 'Model Inference Preparation',
         icon: 'flow',
-        text: 'Feature mapping, engineered-feature dependencies, prediction checks, constraint comparisons and VMC unit conversion for deployment.',
-        tags: ['Inference', 'Pipelines', 'Dataiku'],
+        text: 'Designing inference workflows covering feature mapping, engineered-feature dependencies, prediction validation, operating constraints and CPC-specific VMC unit conversion.',
+        tags: ['Inference', 'Validation', 'Deployment Readiness'],
       },
     ],
   },
   {
     company: 'SAN Technovation Pvt. Ltd.',
     role: 'Data Analyst Intern',
-    period: 'Jul 2025',
+    period: 'Jun 2025 – Jul 2025',
     place: 'Perundurai',
+    summary:
+      'Gained practical exposure to data preparation, business reporting, dashboard development and recruitment operations analytics.',
     projects: [
       {
-        title: 'Data Analysis & Dashboards',
+        title: 'Data Analysis & Preparation',
         icon: 'chart',
-        text: 'Cleaned and analysed datasets with Python and SQL; built dashboards and summarised insights to support business decisions.',
-        tags: ['Python', 'SQL', 'Dashboards'],
+        text: 'Performed data preparation, cleaning, filtering and analysis using Microsoft Excel to support business reporting workflows.',
+        tags: ['Microsoft Excel', 'Data Cleaning', 'Analysis'],
+      },
+      {
+        title: 'Power BI Reporting',
+        icon: 'chart',
+        text: 'Built interactive Power BI dashboards and applied DAX formulas to calculate business metrics and support analytical reporting.',
+        tags: ['Power BI', 'DAX', 'Dashboards'],
+      },
+      {
+        title: 'Recruitment Operations Workflow',
+        icon: 'tool',
+        text: 'Explored Ceipal ATS workflows covering applicant data management, interview tracking, vendor data sharing and operational reporting, along with data modeling and relationships across tables.',
+        tags: ['Ceipal ATS', 'Data Modeling', 'Reporting'],
       },
     ],
   },
   {
     company: 'ShenAi Private Solutions',
-    role: 'Project Intern',
+    role: 'AI/ML Engineer Intern',
     period: 'Aug 2024 – Oct 2024',
     place: 'Erode',
+    summary:
+      'Contributed to the development of a Speech-to-Text application through speech-recognition research, audio dataset preparation and ML/DL model experimentation.',
     projects: [
       {
-        title: 'Real-time Speech-to-Text',
+        title: 'Speech-to-Text Application',
         icon: 'wave',
-        text: 'Contributed to a deep-learning speech-to-text application — audio preprocessing, model integration and Python pipeline development.',
-        tags: ['Deep Learning', 'Audio', 'Python'],
+        text: 'Collected and preprocessed raw audio datasets, converted samples into WAV format, and participated in model training and testing using Python, PyTorch and Keras.',
+        tags: ['Speech Recognition', 'PyTorch', 'Keras'],
+      },
+      {
+        title: 'Model Evaluation & Application Workflow',
+        icon: 'chart',
+        text: 'Evaluated model performance, investigated transcription errors and contributed to iterative model refinement and Python-based speech-processing workflows involving Flask and Streamlit.',
+        tags: ['Model Evaluation', 'Flask', 'Streamlit'],
       },
     ],
   },
@@ -170,49 +208,69 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: 'Python 101 for Data Science', place: 'Cognitive Class', url: 'https://courses.cognitiveclass.ai/certificates/d99341bca67041bba6aca2bf94ed0baa' },
-  { title: 'AI for Everyone', place: 'DeepLearning.AI', url: 'https://www.coursera.org/account/accomplishments/verify/96J8L93CW6O6' },
-  { title: 'Cloud Computing', place: 'NPTEL', url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs107/Course/NPTEL25CS107S45600079810481934.pdf' },
-  { title: 'Python Problem Solving (Basic)', place: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/657d2ed794f6' },
-  { title: 'GenAI Mastery Workshop', place: 'NxtWave', url: 'https://cdn1.ccbp.in/misc/Buildathon-CertificateOfAppreciation/RNIVW5CWQI.png' },
+  {
+    title: 'Python 101 for Data Science',
+    place: 'Cognitive Class',
+    url: 'https://courses.cognitiveclass.ai/certificates/d99341bca67041bba6aca2bf94ed0baa',
+  },
+  {
+    title: 'AI for Everyone',
+    place: 'DeepLearning.AI',
+    url: 'https://www.coursera.org/account/accomplishments/verify/96J8L93CW6O6',
+  },
+  {
+    title: 'Cloud Computing',
+    place: 'NPTEL',
+    url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs107/Course/NPTEL25CS107S45600079810481934.pdf',
+  },
+  {
+    title: 'Python Problem Solving (Basic)',
+    place: 'HackerRank',
+    url: 'https://www.hackerrank.com/certificates/iframe/657d2ed794f6',
+  },
+  {
+    title: 'GenAI Mastery Workshop',
+    place: 'NxtWave',
+    url: 'https://cdn1.ccbp.in/misc/Buildathon-CertificateOfAppreciation/RNIVW5CWQI.png',
+  },
 ];
 
 // `image`: optional screenshot in public/ (e.g. '/projects/aegis.png'). A styled cover shows otherwise.
 export const projects = [
   {
     title: 'AEGIS — Safety-First AI Coding Agent',
-    text: 'Local-LLM coding agent with a bounded tool-calling loop, sandboxed execution and 10+ tools for filesystem, code search, terminal, Python and Git. Permission levels, command allowlists, approval-gated commits, test-evidence verification and an offline benchmark harness.',
-    tags: ['Python', 'Ollama', 'Pydantic', 'pytest'],
+    text: 'Built a local-LLM coding agent with a bounded tool-calling loop, sandboxed execution and 10+ tools for filesystem, code search, terminal, Python and Git workflows. Includes workspace path validation, permission levels, approval-gated Git commits, command allowlists, execution timeouts, output limits, test-evidence-based task verification, automated repair handling, multi-step planning, persistent project memory and an offline benchmark harness.',
+    tags: ['Python', 'Ollama', 'Pydantic', 'PyYAML', 'pytest'],
     cover: 'AEGIS',
     image: '',
     live: '',
     repo: '',
   },
   {
-    title: 'Predictive Maintenance & ML Monitoring',
-    text: 'Random Forest on the AI4I 2020 dataset predicting machine failure from temperature, speed, torque and tool wear — 96.86% ROC-AUC, 78.43% recall at a 0.30 threshold. Django REST inference with a React live-telemetry dashboard.',
-    tags: ['scikit-learn', 'Django REST', 'React', 'PostgreSQL'],
+    title: 'Predictive Maintenance & Real-Time ML Monitoring',
+    text: 'Developed a Random Forest model using the AI4I 2020 Predictive Maintenance dataset to estimate industrial machine failure risk from temperature, rotational speed, torque and tool wear. Achieved 96.86% ROC-AUC and 78.43% recall on the test dataset at a 0.30 classification threshold. Integrated inference through Django REST APIs and built a React dashboard for machine health, telemetry, prediction history, alerts and simulation controls.',
+    tags: ['Python', 'scikit-learn', 'Random Forest', 'Django REST', 'React', 'PostgreSQL'],
     cover: 'PdM',
     image: '',
     live: 'https://ai-powered-predictive-maintenance-r.vercel.app/',
     repo: '',
   },
   {
-    title: 'M-Sand Quality Monitoring (AI + IoT)',
-    text: 'End-to-end industrial quality-monitoring platform with computer-vision image classification, Flask inference APIs, SQLite storage and a React operator UI.',
-    tags: ['OpenCV', 'Flask', 'React', 'IoT'],
-    cover: 'CV',
-    image: '',
-    live: '',
-    repo: '',
-  },
-  {
-    title: 'Urudhunai — Hyperlocal Resource Network',
-    text: 'Production full-stack platform connecting communities with essential resources — secure auth, REST APIs with Node/Express and a responsive React front end on Vercel and Render.',
-    tags: ['React', 'Node.js', 'Express'],
+    title: 'Urudhunai — Hyperlocal Community Resource Network',
+    text: 'Designed and developed a full-stack platform connecting communities with essential resources. Implemented secure authentication and RESTful APIs using Node.js and Express, built a responsive React frontend, and deployed the application using Vercel and Render.',
+    tags: ['React', 'Node.js', 'Express', 'REST APIs'],
     cover: 'UR',
     image: '',
     live: 'https://uruthunaiplatform.vercel.app/',
+    repo: '',
+  },
+  {
+    title: 'AI-Powered IoT Solution for M-Sand Quality Monitoring',
+    text: 'Developed an AI-enabled industrial quality-monitoring platform using React, Flask, SQLite and computer vision. Built backend APIs for real-time image classification, integrated ML models into software, and designed an architecture for industrial deployment.',
+    tags: ['AI/ML', 'Computer Vision', 'Flask', 'React', 'SQLite', 'IoT'],
+    cover: 'CV',
+    image: '',
+    live: '',
     repo: '',
   },
 ];
@@ -222,20 +280,20 @@ export const services = [
     title: 'Predictive ML\nModelling',
     icon: 'chart',
     points: [
-      'Regression & classification on tabular / process data',
-      'Ensemble benchmarking (RF, XGBoost, CatBoost, LightGBM)',
-      'Feature engineering with domain constraints',
-      'Chronological validation & drift diagnostics',
+      'Regression & classification on tabular and industrial process data',
+      'Ensemble benchmarking (Random Forest, Extra Trees, XGBoost, CatBoost, LightGBM)',
+      'Feature engineering with domain and operating constraints',
+      'Chronological validation, model diagnostics and distribution-shift analysis',
     ],
   },
   {
     title: 'LLM Agents &\nAI Tooling',
     icon: 'spark',
     points: [
-      'Local-LLM apps with Ollama',
-      'Tool-calling agents with safety guardrails',
-      'Structured outputs with Pydantic',
-      'Evaluation harnesses for agent tasks',
+      'Local-LLM applications with Ollama',
+      'Tool-calling agents with sandboxing and safety guardrails',
+      'Structured outputs and validation with Pydantic',
+      'Task verification and offline evaluation harnesses',
     ],
   },
   {
@@ -243,9 +301,9 @@ export const services = [
     icon: 'server',
     points: [
       'Inference APIs with FastAPI, Flask or Django REST',
-      'Monitoring dashboards for model predictions',
-      'Dockerised services on Linux',
-      'Computer-vision pipelines into production apps',
+      'ML integration into dashboards and software applications',
+      'Dockerised services and development workflows on Linux',
+      'Computer-vision pipelines for industrial applications',
     ],
   },
 ];
